@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "seo:pages": "node scripts/generate-seo-pages.js",
-    "build": "node scripts/generate-seo-pages.js && node build-static.js",
+    "build": "node init && node scripts/generate-seo-pages.js && node build-static.js",
     "seo:validate": "node scripts/validate-seo.js"
   }
 }
