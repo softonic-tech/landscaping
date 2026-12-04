@@ -6,8 +6,8 @@
     "/": {
       title: "Gardening & Landscaping Dubai | Sunny Star",
       description:
-        "Explore gardening and landscaping services in Dubai with Sunny Star. Contact our team to discuss your garden and request a quote.",
-      image: SITE + "/assets/portfolio-img-001.jpg",
+        "Gardening and landscaping services in Dubai from Sunny Star Landscaping: garden design, maintenance, lawn care, irrigation, artificial grass and gravel work. Book a free site visit.",
+      image: SITE + "/assets/img/hero-1600.webp",
     },
     "/services/": {
       title: "Gardening Services in Dubai | Sunny Star Landscaping",
@@ -234,6 +234,12 @@
     var replaceState = history.replaceState;
     history.pushState = function () {
       var result = pushState.apply(this, arguments);
+      // The home page is a hand-built static page, not part of the app:
+      // load it for real when the app navigates there.
+      if (normalizePath(location.pathname) === "/" && !document.body.hasAttribute("data-static-home")) {
+        location.reload();
+        return result;
+      }
       updateSeoForPath(location.pathname);
       return result;
     };
